@@ -62,15 +62,18 @@ fun BottomNavBar(
     modifier: Modifier = Modifier,
     centerAction: BottomNavCenterAction? = null
 ) {
-    val shape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)
+    // Estilo moderno: barra flotante blanca con esquinas redondeadas y sombra suave, separada del borde.
+    val shape = RoundedCornerShape(28.dp)
     val half = items.size / 2
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .shadow(elevation = 8.dp, shape = shape)
-            .background(UcbEncuentraTheme.colors.background, shape)
             .windowInsetsPadding(WindowInsets.navigationBars)
+            .padding(horizontal = UcbEncuentraTheme.spacing.itemGap, vertical = UcbEncuentraTheme.spacing.medium)
+            .shadow(elevation = 14.dp, shape = shape, spotColor = UcbEncuentraTheme.colors.primary.copy(alpha = 0.25f))
+            .background(UcbEncuentraTheme.colors.surface, shape)
     ) {
+
         Row(
             modifier = Modifier
                 .fillMaxWidth()
