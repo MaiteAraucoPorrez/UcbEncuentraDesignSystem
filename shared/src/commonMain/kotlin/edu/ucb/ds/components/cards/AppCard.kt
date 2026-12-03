@@ -9,6 +9,8 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import edu.ucb.ds.components.buttons.PrimaryButton
@@ -37,10 +39,19 @@ fun AppCard(
         containerColor = if (variant == AppCardVariant.Elevated) c.surface else c.surfaceContainer,
         contentColor = c.onSurface
     )
-    val elevation = CardDefaults.cardElevation(
-        defaultElevation = if (variant == AppCardVariant.Elevated) 2.dp else 0.dp
-    )
+    // Estilo moderno: sombra amplia y muy suave teñida de azul (en vez de la sombra gris corta de Material).
+    val elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     val shape = UcbEncuentraTheme.shapes.extraLarge
+    val shadow = if (variant == AppCardVariant.Elevated) {
+        Modifier.shadow(
+            elevation = 12.dp,
+            shape = shape,
+            ambientColor = c.primary.copy(alpha = 0.06f),
+            spotColor = c.primary.copy(alpha = 0.14f)
+        )
+    } else {
+        Modifier
+    }
     val body: @Composable ColumnScope.() -> Unit = {
         Column(
             modifier = Modifier.padding(UcbEncuentraTheme.spacing.screenPadding),
@@ -50,9 +61,9 @@ fun AppCard(
     }
 
     if (onClick != null) {
-        Card(onClick = onClick, modifier = modifier.fillMaxWidth(), shape = shape, colors = colors, elevation = elevation, content = body)
+        Card(onClick = onClick, modifier = modifier.fillMaxWidth().then(shadow), shape = shape, colors = colors, elevation = elevation, content = body)
     } else {
-        Card(modifier = modifier.fillMaxWidth(), shape = shape, colors = colors, elevation = elevation, content = body)
+        Card(modifier = modifier.fillMaxWidth().then(shadow), shape = shape, colors = colors, elevation = elevation, content = body)
     }
 }
 
