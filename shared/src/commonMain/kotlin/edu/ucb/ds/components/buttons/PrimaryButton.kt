@@ -15,13 +15,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import edu.ucb.ds.icons.DsIcons
 import edu.ucb.ds.theme.UcbEncuentraTheme
 
-/** Botón principal (pill azul marino). Deshabilitado = mismo color al 50 %, como "Siguiente" en el Figma. */
+/** Botón principal (pill azul, con sombra azul suave). Deshabilitado = mismo color al 50 % y sin sombra. */
 @Composable
 fun PrimaryButton(
     text: String,
@@ -35,7 +37,16 @@ fun PrimaryButton(
     val colors = UcbEncuentraTheme.colors
     Button(
         onClick = onClick,
-        modifier = modifier.heightIn(min = size.minHeight),
+        // Estilo moderno: un "resplandor" azul suave debajo del botón principal (solo habilitado).
+        modifier = modifier
+            .then(
+                if (enabled) {
+                    Modifier.shadow(10.dp, UcbEncuentraTheme.shapes.pill, spotColor = colors.primary.copy(alpha = 0.45f))
+                } else {
+                    Modifier
+                }
+            )
+            .heightIn(min = size.minHeight),
         enabled = enabled,
         shape = UcbEncuentraTheme.shapes.pill,
         colors = ButtonDefaults.buttonColors(

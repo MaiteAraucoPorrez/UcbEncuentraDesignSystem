@@ -23,15 +23,17 @@ data class DsTypography(
 fun dsTypography(fontFamily: FontFamily = FontFamily.Default) = DsTypography(
     heading = TextStyle(
         fontFamily = fontFamily,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        fontWeight = FontWeight.Bold
+        fontSize = 24.sp,
+        lineHeight = 30.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = (-0.3).sp
     ),
     title = TextStyle(
         fontFamily = fontFamily,
         fontSize = 20.sp,
-        lineHeight = 28.sp,
-        fontWeight = FontWeight.Bold
+        lineHeight = 26.sp,
+        fontWeight = FontWeight.SemiBold,
+        letterSpacing = (-0.2).sp
     ),
     bodyLarge = TextStyle(
         fontFamily = fontFamily,
@@ -53,10 +55,10 @@ fun dsTypography(fontFamily: FontFamily = FontFamily.Default) = DsTypography(
     ),
     overline = TextStyle(
         fontFamily = fontFamily,
-        fontSize = 12.sp,
+        fontSize = 11.sp,
         lineHeight = 16.sp,
-        fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 1.2.sp
+        fontWeight = FontWeight.Bold,
+        letterSpacing = 1.0.sp
     )
 )
 
