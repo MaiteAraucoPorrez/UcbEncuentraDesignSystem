@@ -70,7 +70,14 @@ fun BottomNavBar(
             .fillMaxWidth()
             .windowInsetsPadding(WindowInsets.navigationBars)
             .padding(horizontal = UcbEncuentraTheme.spacing.itemGap, vertical = UcbEncuentraTheme.spacing.medium)
-            .shadow(elevation = 14.dp, shape = shape, spotColor = UcbEncuentraTheme.colors.primary.copy(alpha = 0.25f))
+            // clip = false: sin esto la sombra recorta el FAB "+" que sobresale por arriba de la barra.
+            .shadow(
+                elevation = 14.dp,
+                shape = shape,
+                clip = false,
+                spotColor = UcbEncuentraTheme.colors.primary.copy(alpha = 0.25f)
+            )
+
             .background(UcbEncuentraTheme.colors.surface, shape)
     ) {
 
