@@ -39,6 +39,9 @@ import edu.ucb.ds.components.label.AppTitle
 import edu.ucb.ds.components.progress.StepProgressBar
 import edu.ucb.ds.icons.DsIcons
 import edu.ucb.ds.theme.UcbEncuentraTheme
+import edu.ucb.ds.theme.primaryDark
+import androidx.compose.ui.draw.shadow
+
 
 /**
  * Máscara del header del Figma: elipse con centro arriba al medio (radios = ancho x alto),
@@ -65,9 +68,29 @@ fun Modifier.headerWaveMask(): Modifier = this
     }
 
 private const val WAVE_SOLID_UNTIL = 0.85f
-private val HEADER_BOTTOM_RADIUS = 40.dp
+private val HEADER_BOTTOM_RADIUS = 32.dp
 
-/** Fondo azul con curva para contenido libre (header alto del Login con escudo y "UCB Encuentra"). */
+/** El header siempre es oscuro (degradado azul): texto e íconos blancos en tema claro y oscuro. */
+val HeaderContent = Color.White
+
+/** Fin del degradado: el azul primario en claro; en oscuro, un azul profundo (el primario claro no contrasta). */
+private val edu.ucb.ds.theme.DsColors.headerEnd: Color
+    get() = if (0.2126f * background.red + 0.7152f * background.green + 0.0722f * background.blue < 0.5f) secondary else primary
+
+/**
+ * Estilo moderno: degradado diagonal del azul marino UCB al azul primario + dos círculos translúcidos de adorno.
+ * Reemplaza a la onda que se desvanecía (se veía "antigua" y opacaba el contenido de abajo).
+ */
+fun Modifier.headerGradient(dark: Color, primary: Color): Modifier = this
+    .background(Brush.linearGradient(listOf(dark, primary), start = Offset.Zero, end = Offset.Infinite))
+    .drawWithContent {
+        val w = size.width
+        drawCircle(Color.White.copy(alpha = 0.07f), radius = w * 0.42f, center = Offset(w * 0.98f, size.height * 0.05f))
+        drawCircle(Color.White.copy(alpha = 0.05f), radius = w * 0.22f, center = Offset(w * 0.08f, size.height * 1.05f))
+        drawContent()
+    }
+
+/** Fondo azul (degradado) con esquinas inferiores redondeadas para contenido libre (header alto del Login). */
 @Composable
 fun CurvedHeaderContainer(
     modifier: Modifier = Modifier,
@@ -80,12 +103,13 @@ fun CurvedHeaderContainer(
     } else {
         RoundedCornerShape(0.dp)
     }
+    val colors = UcbEncuentraTheme.colors
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .headerWaveMask()
+            .shadow(elevation = 10.dp, shape = shape, spotColor = colors.primary.copy(alpha = 0.35f))
             .clip(shape)
-            .background(UcbEncuentraTheme.colors.primary)
+            .headerGradient(colors.primaryDark, colors.headerEnd)
             .windowInsetsPadding(WindowInsets.statusBars)
             // La altura del Figma (120 / 280) es SIN la barra de estado: se mide después de su espacio,
             // así el contenido no cae en la zona donde la onda se desvanece.
@@ -111,7 +135,7 @@ fun CurvedHeader(
     actions: @Composable RowScope.() -> Unit = {},
     bottomContent: (@Composable () -> Unit)? = null
 ) {
-    val onHeader = UcbEncuentraTheme.colors.onPrimary
+    val onHeader = HeaderContent
     CurvedHeaderContainer(modifier = modifier) {
         Box(
             modifier = Modifier
@@ -160,7 +184,7 @@ fun HeaderAction(
     onClick: () -> Unit
 ) {
     IconButton(onClick = onClick) {
-        Icon(icon, contentDescription = contentDescription, tint = UcbEncuentraTheme.colors.onPrimary)
+        Icon(icon, contentDescription = contentDescription, tint = HeaderContent)
     }
 }
 
