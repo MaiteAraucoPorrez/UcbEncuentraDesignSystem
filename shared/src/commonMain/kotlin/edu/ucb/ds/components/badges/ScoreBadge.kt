@@ -30,7 +30,9 @@ import edu.ucb.ds.theme.scoreColor
 fun ScoreBadge(
     score: Int,
     modifier: Modifier = Modifier,
-    size: Dp = 48.dp
+    size: Dp = 48.dp,
+    /** Descripción para lectores de pantalla ya traducida por la app (i18n); por defecto en español. */
+    contentDescription: String = "Coincidencia ${score.coerceIn(0, MAX_SCORE)} por ciento"
 ) {
     val c = UcbEncuentraTheme.colors
     val clamped = score.coerceIn(0, MAX_SCORE)
@@ -40,7 +42,7 @@ fun ScoreBadge(
             .shadow(elevation = 1.dp, shape = CircleShape)
             .background(c.scoreColor(clamped), CircleShape)
             .border(4.dp, c.background, CircleShape)
-            .semantics { contentDescription = "Coincidencia $clamped por ciento" },
+            .semantics { this.contentDescription = contentDescription },
         contentAlignment = Alignment.Center
     ) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.Center) {

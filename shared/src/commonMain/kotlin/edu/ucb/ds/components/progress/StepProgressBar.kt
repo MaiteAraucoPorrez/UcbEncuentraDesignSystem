@@ -29,7 +29,9 @@ fun StepProgressBar(
     totalSteps: Int,
     modifier: Modifier = Modifier,
     stepName: String? = null,
-    onDark: Boolean = false
+    onDark: Boolean = false,
+    /** Texto "Paso x de y" ya traducido por la app (i18n); por defecto en español. */
+    progressText: String = "Paso $currentStep de $totalSteps"
 ) {
     val c = UcbEncuentraTheme.colors
     val textColor = if (onDark) Color.White.copy(alpha = 0.8f) else c.tertiary
@@ -39,7 +41,7 @@ fun StepProgressBar(
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(UcbEncuentraTheme.spacing.small)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            AppLabel(text = "Paso $currentStep de $totalSteps", color = textColor)
+            AppLabel(text = progressText, color = textColor)
             if (stepName != null) AppLabel(text = stepName, color = textColor)
         }
         Box(
