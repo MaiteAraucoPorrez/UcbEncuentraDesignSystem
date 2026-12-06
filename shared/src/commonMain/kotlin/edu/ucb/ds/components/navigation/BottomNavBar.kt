@@ -42,7 +42,9 @@ data class BottomNavItem(
     val selected: Boolean,
     val onClick: () -> Unit,
     /** Contador rojo sobre el ícono (p. ej. alertas sin leer). 0 = sin badge; más de 9 se muestra "9+". */
-    val badgeCount: Int = 0
+    val badgeCount: Int = 0,
+    /** Descripción del contador para lectores de pantalla, ya traducida por la app (i18n). */
+    val badgeDescription: String = "$badgeCount sin leer"
 )
 
 /** Botón redondo central (FAB "+" para Reportar en la barra del estudiante). */
@@ -122,7 +124,7 @@ private fun NavItem(item: BottomNavItem) {
                         Badge(
                             containerColor = c.error,
                             contentColor = c.onError,
-                            modifier = Modifier.semantics { contentDescription = "${item.badgeCount} sin leer" }
+                            modifier = Modifier.semantics { contentDescription = item.badgeDescription }
                         ) {
                             Text(if (item.badgeCount > MAX_BADGE) "$MAX_BADGE+" else item.badgeCount.toString())
                         }

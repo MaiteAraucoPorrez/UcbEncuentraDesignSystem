@@ -47,7 +47,9 @@ fun ColorSwatchPicker(
     modifier: Modifier = Modifier,
     options: List<SwatchOption> = DefaultItemColors,
     label: String? = null,
-    onAddClick: (() -> Unit)? = null
+    onAddClick: (() -> Unit)? = null,
+    /** Descripción del botón "+" para lectores de pantalla, ya traducida por la app (i18n). */
+    addColorDescription: String = "Agregar color"
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(UcbEncuentraTheme.spacing.itemGap)) {
         if (label != null) AppLabel(label)
@@ -65,7 +67,7 @@ fun ColorSwatchPicker(
                         .clip(CircleShape)
                         .background(UcbEncuentraTheme.colors.surfaceVariant)
                         .clickable(onClick = onAddClick)
-                        .semantics { contentDescription = "Agregar color" },
+                        .semantics { contentDescription = addColorDescription },
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(DsIcons.Add, contentDescription = null, tint = UcbEncuentraTheme.colors.onSurfaceVariant)
